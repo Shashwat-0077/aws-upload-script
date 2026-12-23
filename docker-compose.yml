@@ -1,0 +1,16 @@
+services:
+    localstack:
+        container_name: localstack
+        image: localstack/localstack:2026.12.1
+        ports:
+            - "127.0.0.1:4566:4566"
+        environment:
+            LOCALSTACK_AUTH_TOKEN: ${LOCALSTACK_AUTH_TOKEN:?set it in .env}
+            PERSISTENCE: "1"
+        volumes:
+            - localstack-data:/var/lib/localstack
+            - /var/run/docker.sock:/var/run/docker.sock
+        restart: unless-stopped
+
+volumes:
+    localstack-data:
